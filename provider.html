@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provider – Sahulat</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== NAVBAR + DRAWER ===== -->
+<div class="nav-wrap container">
+  <nav class="navbar nav-float">
+    <a class="navbar-brand fw-bold" href="index.html">Sahulat</a>
+    <div class="d-none d-md-flex gap-3 align-items-center">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="doctors.html">Doctors</a>
+      <div class="dropdown">
+        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="index.html#health">Health</a></li>
+          <li><a class="dropdown-item" href="index.html#home-services">Home Services</a></li>
+          <li><a class="dropdown-item" href="index.html#bills">Bills &amp; Top-ups</a></li>
+          <li><a class="dropdown-item" href="index.html#education">Education</a></li>
+        </ul>
+      </div>
+      <a class="nav-link" href="my-bookings.html">My Bookings</a>
+    </div>
+    <button class="btn btn-maroon btn-sm rounded-pill px-3" data-bs-toggle="offcanvas" data-bs-target="#drawer">☰ Menu</button>
+  </nav>
+</div>
+<div class="offcanvas offcanvas-start" id="drawer" tabindex="-1">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Sahulat Menu</h5>
+    <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <div class="list-group list-group-flush">
+      <a class="list-group-item" href="index.html">🏠 Home</a>
+      <a class="list-group-item" href="doctors.html">👩‍⚕️ Our doctors</a>
+      <a class="list-group-item" href="index.html#health">🩺 Health</a>
+      <a class="list-group-item" href="index.html#home-services">🛠️ Home Services</a>
+      <a class="list-group-item" href="index.html#bills">💡 Bills &amp; Top-ups</a>
+      <a class="list-group-item" href="index.html#education">📚 Education</a>
+      <a class="list-group-item" href="booking.html">📝 Book a service</a>
+      <a class="list-group-item" href="my-bookings.html">📋 My Bookings</a>
+    </div>
+  </div>
+</div>
+<!-- ===== END NAVBAR ===== -->
+
+<main class="container my-4" id="page"></main>
+
+<footer>
+  <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+    <span>Sahulat – one app for everyday services</span>
+    <span>FemHack 2026 demo · Synthetic data only</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // The 15 providers. The first one is number 1, the second is number 2, and so on.
+  var list = [
+    { name: 'Dr. Hira Malik', type: 'General Physician', cat: 'Health', back: 'health', areas: 'DHA, Clifton', rating: '4.9', exp: 12, fee: 'PKR 2,000 – 3,500', img: 'photo-1559839734-2b71ea197ec2' },
+    { name: 'Dr. Faisal Ahmed', type: 'Pediatrician', cat: 'Health', back: 'health', areas: 'North Nazimabad, Nazimabad', rating: '4.8', exp: 15, fee: 'PKR 1,500 – 3,000', img: 'photo-1612349317150-e413f6a5b16d' },
+    { name: 'Dr. Sadia Khan', type: 'Dermatologist', cat: 'Health', back: 'health', areas: 'Gulshan-e-Iqbal', rating: '4.6', exp: 9, fee: 'PKR 2,500 – 4,500', img: 'photo-1576091160399-112ba8d25d1d' },
+    { name: 'Dr. Omar Siddiqui', type: 'Dentist', cat: 'Health', back: 'health', areas: 'Saddar', rating: '4.4', exp: 10, fee: 'PKR 2,000 – 8,000', img: 'photo-1622253692010-333f2da6031d' },
+    { name: 'Nurse Rabia', type: 'Home Nurse', cat: 'Health', back: 'health', areas: 'Nazimabad', rating: '4.7', exp: 8, fee: 'PKR 2,500 – 5,000', img: 'photo-1584432810601-6c7f27d2362b' },
+    { name: 'Ali Raza', type: 'Plumber', cat: 'Home Services', back: 'home-services', areas: 'North Nazimabad', rating: '4.8', exp: 9, fee: 'PKR 1,500 – 4,500', img: 'photo-1607472586893-edb57bdc0e39' },
+    { name: 'Karachi Spark Electric', type: 'Electrician', cat: 'Home Services', back: 'home-services', areas: 'Gulshan-e-Iqbal', rating: '4.6', exp: 7, fee: 'PKR 1,000 – 3,500', img: 'photo-1621905251189-08b45d6a269e' },
+    { name: 'CoolBreeze AC Service', type: 'AC Technician', cat: 'Home Services', back: 'home-services', areas: 'DHA', rating: '4.7', exp: 8, fee: 'PKR 2,000 – 6,000', img: 'photo-1621905252507-b35492cc74b4' },
+    { name: 'Sparkle Home Cleaners', type: 'Home Cleaning', cat: 'Home Services', back: 'home-services', areas: 'PECHS', rating: '4.5', exp: 5, fee: 'PKR 3,000 – 8,000', img: 'photo-1581578731548-c64695cc6952' },
+    { name: 'QuickPay Utility Point', type: 'Electricity Bills', cat: 'Bills & Top-ups', back: 'bills', areas: 'Gulistan-e-Johar', rating: '4.5', exp: 4, fee: 'Fee PKR 50 – 150', img: 'photo-1554224155-6726b3ff858f' },
+    { name: 'TopUp Hub', type: 'Mobile Top-up', cat: 'Bills & Top-ups', back: 'bills', areas: 'Saddar', rating: '4.6', exp: 3, fee: 'Fee PKR 20 – 100', img: 'photo-1511707171634-5f897ff02aa9' },
+    { name: 'NetFix Internet Bills', type: 'Internet Bills', cat: 'Bills & Top-ups', back: 'bills', areas: 'Clifton', rating: '4.3', exp: 4, fee: 'Fee PKR 50 – 200', img: 'photo-1563013544-824ae1b704d3' },
+    { name: 'Ustaad Bilal Maths', type: 'Maths Tutor', cat: 'Education', back: 'education', areas: 'Gulshan-e-Iqbal', rating: '4.8', exp: 8, fee: 'PKR 8,000 – 15,000', img: 'photo-1509062522246-3755977927d7' },
+    { name: 'Qari Abdul Rehman', type: 'Quran Teacher', cat: 'Education', back: 'education', areas: 'Nazimabad', rating: '4.9', exp: 14, fee: 'PKR 5,000 – 9,000', img: 'photo-1503676260728-1c00da094a0b' },
+    { name: 'CodeKids Karachi', type: 'Coding for Kids', cat: 'Education', back: 'education', areas: 'PECHS', rating: '4.6', exp: 4, fee: 'PKR 9,000 – 16,000', img: 'photo-1522202176988-66273c2fd55f' }
+  ];
+
+  // Read the number from the link, for example provider.html?p=3
+  var number = Number(new URLSearchParams(location.search).get('p'));
+  var page = document.getElementById('page');
+
+  if (number >= 1 && number <= list.length) {
+    var p = list[number - 1];   // number 1 is position 0 in the list
+    document.title = p.name + ' – Sahulat';
+
+    page.innerHTML =
+      '<a href="index.html#' + p.back + '">← Back to providers</a>' +
+      '<div class="row g-4 mt-1">' +
+        '<div class="col-lg-5"><img class="big-img" src="https://images.unsplash.com/' + p.img + '?w=800&q=70" alt="' + p.name + '"></div>' +
+        '<div class="col-lg-7">' +
+          '<span class="badge badge-m">' + p.cat + '</span>' +
+          '<h1 class="h3 mt-2">' + p.name + '</h1>' +
+          '<p class="text-muted">' + p.type + '</p>' +
+          '<div class="row g-2 text-center mb-3">' +
+            '<div class="col-4"><div class="box"><small>Rating</small><br><b>★ ' + p.rating + '</b></div></div>' +
+            '<div class="col-4"><div class="box"><small>Experience</small><br><b>' + p.exp + ' years</b></div></div>' +
+            '<div class="col-4"><div class="box"><small>Price</small><br><b>' + p.fee + '</b></div></div>' +
+          '</div>' +
+          '<p><b>Areas served:</b> ' + p.areas + '</p>' +
+          '<p><b>Verified:</b> ✔ Identity checked by Sahulat</p>' +
+          '<a href="booking.html?p=' + number + '" class="btn btn-maroon">Book Now</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="box mt-4"><h2 class="h5">About</h2>' +
+        '<p class="mb-0">' + p.name + ' offers ' + p.type.toLowerCase() + ' services in ' + p.areas + '. With ' + p.exp +
+        ' years of experience, the price range is shown before you book, so there are no surprises.</p></div>';
+  } else {
+    page.innerHTML = '<div class="box text-center">Provider not found. <a href="index.html">Go to home</a></div>';
+  }
+</script>
+</body>
+</html>

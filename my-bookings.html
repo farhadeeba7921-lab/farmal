@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Providers – Sahulat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+  <header id="site-header"></header>
+  <main class="container py-4">
+    <h1 class="h3">Find a provider</h1>
+    <p class="muted">Filter by category and area, or search by name or service.</p>
+    <div class="panel mb-4">
+    
+        <div class="col-12 col-md-3"><label class="form-label" for="fSort">categories</label>
+          <select id="fSort" class="form-select">
+            <option value="rating">doctor</option>
+            <option value="price">health</option>
+            <option value="exp">bills</option>
+            <option value="exp">eudcation</option>
+          </select>
+       
+      </div>
+      <div class="col-12 col-md-3"><label class="form-label" for="fSort">area</label>
+        <select id="fSort" class="form-select">
+          <option value="rating">DHA</option>
+          <option value="price">GULSHAN-AQBAL</option>
+          <option value="exp">Gulistan-e-Johar</option>
+          <option value="exp">NAGAN</option>
+          <option value="exp">NORTH KARACHI</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3"><label class="form-label" for="fSort">Sort by</label>
+        <select id="fSort" class="form-select">
+          <option value="rating">Highest rating</option>
+          <option value="price">Lowest price</option>
+          <option value="exp">Most experience</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3"><label class="form-label" for="fQ">Search</label><input id="fQ" class="form-control"
+          placeholder="Name or service"></div>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <span id="count" class="muted" role="status"></span>
+    <button class="b">submit</button>
+    </div>
+    </div>
+    <div class="row g-3" id="list"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    renderLayout('providers');
+    const fCat = $('fCat'), fArea = $('fArea'), fSort = $('fSort'), fQ = $('fQ');
+    const areas = [...new Set(PROVIDERS.flatMap(p => p.areas))].sort();
+
+    fCat.innerHTML = '<option value="">All categories</option>' + CATEGORIES.map(c => `<option>${esc(c.name)}</option>`).join('');
+    fArea.innerHTML = '<option value="">All areas</option>' + areas.map(a => `<option>${esc(a)}</option>`).join('');
+    fCat.value = param('cat');   // filled when coming from the home page
+    fQ.value = param('q');
+
+    function render() {
+      const q = fQ.value.trim().toLowerCase();
+      const list = PROVIDERS.filter(p =>
+        (!fCat.value || p.category === fCat.value) &&
+        (!fArea.value || p.areas.includes(fArea.value)) &&
+        (!q || (p.name + ' ' + p.service).toLowerCase().includes(q)));
+
+      const sorters = { rating: (a, b) => b.rating - a.rating, price: (a, b) => a.min - b.min, exp: (a, b) => b.exp - a.exp };
+      list.sort(sorters[fSort.value]);
+
+      $('count').textContent = list.length + (list.length === 1 ? ' provider found' : ' providers found');
+      $('list').innerHTML = list.length ? list.map(providerCard).join('')
+        : '<div class="col-12"><div class="panel text-center">No providers match these filters. Try another area or clear the filters.</div></div>';
+    }
+
+    [fCat, fArea, fSort].forEach(el => el.addEventListener('change', render));
+    fQ.addEventListener('input', render);
+    $('reset').addEventListener('click', () => { fCat.value = ''; fArea.value = ''; fQ.value = ''; fSort.value = 'rating'; render(); });
+    render();
+  </script>
+</body>
+
+</html>

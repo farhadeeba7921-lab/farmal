@@ -1,42 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sahulat – Home Services</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Sahulat – Home Services in Karachi</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
+
 <body>
-  <nav class="navbar navbar-expand-md sahulat-nav sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="#/"><span class="logo-dot"></span>Sahu<span class="blue">lat</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#/">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#/providers">Providers</a></li>
-          <li class="nav-item"><a class="nav-link" href="#/bookings">My Bookings</a></li>
-        </ul>
+
+  <!-- ===== NAVBAR + DRAWER (copy this block into every page) ===== -->
+  <div class="nav-wrap container">
+    <nav class="navbar nav-float">
+      <a class="navbar-brand fw-bold" href="index.html">Sahulat</a>
+      <div class="d-none d-md-flex gap-3 align-items-center">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="index.html#health">Health</a></li>
+            <li><a class="dropdown-item" href="index.html#home-services">Home Services</a></li>
+            <li><a class="dropdown-item" href="index.html#bills">Bills &amp; Top-ups</a></li>
+            <li><a class="dropdown-item" href="index.html#education">Education</a></li>
+          </ul>
+        </div>
+        <a class="nav-link" href="my-bookings.html">My Bookings</a>
+      </div>
+      <button class="btn btn-maroon btn-sm rounded-pill px-3" data-bs-toggle="offcanvas" data-bs-target="#drawer">☰
+        Menu</button>
+    </nav>
+  </div>
+  <div class="offcanvas offcanvas-start" id="drawer" tabindex="-1">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Sahulat Menu</h5>
+      <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+      <div class="list-group list-group-flush">
+        <a class="list-group-item" href="index.html">🏠 Home</a>
+        <a class="list-group-item" href="index.html#health">🩺 Health</a>
+        <a class="list-group-item" href="index.html#home-services">🛠️ Home Services</a>
+        <a class="list-group-item" href="index.html#bills">💡 Bills &amp; Top-ups</a>
+        <a class="list-group-item" href="index.html#education">📚 Education</a>
+        <a class="list-group-item" href="booking.html">📝 Book a service</a>
+        <a class="list-group-item" href="my-bookings.html">📋 My Bookings</a>
+
       </div>
     </div>
-  </nav>
+  </div>
+  <!-- ===== END NAVBAR ===== -->
 
-  <main id="app" class="container py-4" tabindex="-1"></main>
+  <main class="container">
 
-  <footer class="sahulat-footer">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h1>Trusted help for your home, health and bills</h1>
+          <p class="lead">Sahulat connects Karachi families with verified doctors, plumbers, electricians, tutors and
+            bill-payment points.</p>
+          <ul>
+            <li>See the price range in PKR before you book</li>
+            <li>Pick your own date and time slot</li>
+            <li>Track every booking in one place</li>
+          </ul>
+          <a href="#health" class="btn btn-maroon me-2">Find a doctor</a>
+          <a href="booking.html" class="btn btn-outline-maroon">Book a service</a>
+          <div class="row g-2 mt-3">
+            <div class="col-4">
+              <div class="stat"><b>15</b>Providers</div>
+            </div>
+            <div class="col-4">
+              <div class="stat"><b>4</b>Categories</div>
+            </div>
+            <div class="col-4">
+              <div class="stat"><b>★ 4.6</b>Avg rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-2">
+            <div class="col-4">
+              <div class="tile"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&q=70"
+                  alt="Doctor"><span>Doctor</span></div>
+            </div>
+            <div class="col-4">
+              <div class="tile"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=500&q=70"
+                  alt="Plumber"><span>Plumber</span></div>
+            </div>
+            <div class="col-4">
+              <div class="tile"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&q=70"
+                  alt="Electrician"><span>Electrician</span></div>
+            </div>
+            <div class="col-4">
+              <div class="tile"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=70"
+                  alt="Tutor"><span>Tutor</span></div>
+            </div>
+            <div class="col-4">
+              <div class="tile"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=500&q=70"
+                  alt="Bills"><span>Bills</span></div>
+            </div>
+            <div class="col-4">
+              <div class="tile"><img src="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?w=500&q=70"
+                  alt="Nurse"><span>Nurse</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section class="box mt-4">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-4"><label class="form-label" for="fSearch">Search</label>
+          <input id="fSearch" class="form-control" placeholder="Name or service">
+        </div>
+        <div class="col-md-4"><label class="form-label" for="fCat">Category</label>
+          <select id="fCat" class="form-select">
+            <option value="">All categories</option>
+            <option>Health</option>
+            <option>Home Services</option>
+            <option>Bills &amp; Top-ups</option>
+            <option>Education</option>
+          </select>
+        </div>
+        <div class="col-md-4"><label class="form-label" for="fArea">Area</label>
+          <select id="fArea" class="form-select">
+            <option value="">All areas</option>
+            <option>DHA</option>
+            <option>Clifton</option>
+            <option>Saddar</option>
+            <option>Nazimabad</option>
+            <option>North Nazimabad</option>
+            <option>Gulshan-e-Iqbal</option>
+            <option>Gulistan-e-Johar</option>
+            <option>PECHS</option>
+          </select>
+        </div>
+      </div>
+      <p class="mb-0 mt-2 text-muted" id="count">15 providers</p>
+    </section>
+
+    <!-- HEALTH: 5 DOCTOR CARDS -->
+    <h2 class="sec h4" id="health">Doctors and health care</h2>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4 pc" data-cat="Health" data-area="DHA">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=70" alt="Dr. Hira Malik">
+          <div class="card-body"><span class="badge badge-m">Health</span>
+            <h5 class="mt-2 mb-0">Dr. Hira Malik</h5><small class="text-muted">General Physician · DHA</small>
+            <p class="my-2">★ 4.9 · <b>PKR 2,000–3,500</b></p>
+            <a href="p1.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Health" data-area="North Nazimabad">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&q=70" alt="Dr. Faisal Ahmed">
+          <div class="card-body"><span class="badge badge-m">Health</span>
+            <h5 class="mt-2 mb-0">Dr. Faisal Ahmed</h5><small class="text-muted">Pediatrician · North Nazimabad</small>
+            <p class="my-2">★ 4.8 · <b>PKR 1,500–3,000</b></p>
+            <a href="p2.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Health" data-area="Gulshan-e-Iqbal">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=70" alt="Dr. Sadia Khan">
+          <div class="card-body"><span class="badge badge-m">Health</span>
+            <h5 class="mt-2 mb-0">Dr. Sadia Khan</h5><small class="text-muted">Dermatologist · Gulshan-e-Iqbal</small>
+            <p class="my-2">★ 4.6 · <b>PKR 2,500–4,500</b></p>
+            <a href="p3.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Health" data-area="Saddar">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&q=70" alt="Dr. Omar Siddiqui">
+          <div class="card-body"><span class="badge badge-m">Health</span>
+            <h5 class="mt-2 mb-0">Dr. Omar Siddiqui</h5><small class="text-muted">Dentist · Saddar</small>
+            <p class="my-2">★ 4.4 · <b>PKR 2,000–8,000</b></p>
+            <a href="p4.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Health" data-area="Nazimabad">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?w=600&q=70" alt="Nurse Rabia">
+          <div class="card-body"><span class="badge badge-m">Health</span>
+            <h5 class="mt-2 mb-0">Nurse Rabia</h5><small class="text-muted">Home Nurse · Nazimabad</small>
+            <p class="my-2">★ 4.7 · <b>PKR 2,500–5,000</b></p>
+            <a href="p5.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHER CATEGORIES: 10 CARDS -->
+    <h2 class="sec h4" id="services">More services</h2>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4 pc" id="home-services" data-cat="Home Services" data-area="North Nazimabad">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&q=70" alt="Ali Raza">
+          <div class="card-body"><span class="badge badge-m">Home Services</span>
+            <h5 class="mt-2 mb-0">Ali Raza</h5><small class="text-muted">Plumber · North Nazimabad</small>
+            <p class="my-2">★ 4.8 · <b>PKR 1,500–4,500</b></p>
+            <a href="p6.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Home Services" data-area="Gulshan-e-Iqbal">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=70"
+            alt="Karachi Spark Electric">
+          <div class="card-body"><span class="badge badge-m">Home Services</span>
+            <h5 class="mt-2 mb-0">Karachi Spark Electric</h5><small class="text-muted">Electrician ·
+              Gulshan-e-Iqbal</small>
+            <p class="my-2">★ 4.6 · <b>PKR 1,000–3,500</b></p>
+            <a href="p7.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Home Services" data-area="DHA">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=70"
+            alt="CoolBreeze AC Service">
+          <div class="card-body"><span class="badge badge-m">Home Services</span>
+            <h5 class="mt-2 mb-0">CoolBreeze AC Service</h5><small class="text-muted">AC Technician · DHA</small>
+            <p class="my-2">★ 4.7 · <b>PKR 2,000–6,000</b></p>
+            <a href="p8.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Home Services" data-area="PECHS">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=70"
+            alt="Sparkle Home Cleaners">
+          <div class="card-body"><span class="badge badge-m">Home Services</span>
+            <h5 class="mt-2 mb-0">Sparkle Home Cleaners</h5><small class="text-muted">Home Cleaning · PECHS</small>
+            <p class="my-2">★ 4.5 · <b>PKR 3,000–8,000</b></p>
+            <a href="p9.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" id="bills" data-cat="Bills & Top-ups" data-area="Gulistan-e-Johar">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=70" alt="QuickPay Utility Point">
+          <div class="card-body"><span class="badge badge-m">Bills &amp; Top-ups</span>
+            <h5 class="mt-2 mb-0">QuickPay Utility Point</h5><small class="text-muted">Electricity Bills ·
+              Gulistan-e-Johar</small>
+            <p class="my-2">★ 4.5 · <b>Fee PKR 50–150</b></p>
+            <a href="p10.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Bills & Top-ups" data-area="Saddar">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=70" alt="TopUp Hub">
+          <div class="card-body"><span class="badge badge-m">Bills &amp; Top-ups</span>
+            <h5 class="mt-2 mb-0">TopUp Hub</h5><small class="text-muted">Mobile Top-up · Saddar</small>
+            <p class="my-2">★ 4.6 · <b>Fee PKR 20–100</b></p>
+            <a href="p11.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Bills & Top-ups" data-area="Clifton">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=70" alt="NetFix Internet Bills">
+          <div class="card-body"><span class="badge badge-m">Bills &amp; Top-ups</span>
+            <h5 class="mt-2 mb-0">NetFix Internet Bills</h5><small class="text-muted">Internet Bills · Clifton</small>
+            <p class="my-2">★ 4.3 · <b>Fee PKR 50–200</b></p>
+            <a href="p12.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" id="education" data-cat="Education" data-area="Gulshan-e-Iqbal">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=70" alt="Ustaad Bilal Maths">
+          <div class="card-body"><span class="badge badge-m">Education</span>
+            <h5 class="mt-2 mb-0">Ustaad Bilal Maths</h5><small class="text-muted">Maths Tutor · Gulshan-e-Iqbal</small>
+            <p class="my-2">★ 4.8 · <b>PKR 8,000–15,000</b></p>
+            <a href="p13.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Education" data-area="Nazimabad">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=70" alt="Qari Abdul Rehman">
+          <div class="card-body"><span class="badge badge-m">Education</span>
+            <h5 class="mt-2 mb-0">Qari Abdul Rehman</h5><small class="text-muted">Quran Teacher · Nazimabad</small>
+            <p class="my-2">★ 4.9 · <b>PKR 5,000–9,000</b></p>
+            <a href="p14.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 pc" data-cat="Education" data-area="PECHS">
+        <div class="card pcard h-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=70" alt="CodeKids Karachi">
+          <div class="card-body"><span class="badge badge-m">Education</span>
+            <h5 class="mt-2 mb-0">CodeKids Karachi</h5><small class="text-muted">Coding for Kids · PECHS</small>
+            <p class="my-2">★ 4.6 · <b>PKR 9,000–16,000</b></p>
+            <a href="p15.html" class="btn btn-outline-maroon btn-sm">View page</a> <a href="booking.html"
+              class="btn btn-maroon btn-sm">Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <center>
+    <h1>SAHULAT </h1>
+    <h3 class="c">Introduction</h3>
+    <p>
+      Sahulat is a modern and user-friendly online service booking platform designed to make everyday life easier,
+      faster, and more convenient. Our main goal is to connect people with trusted and verified service providers in
+      different fields, including home maintenance, healthcare, education, and essential everyday services. In today's
+      busy world, finding reliable professionals can be difficult and time-consuming. Sahulat provides a simple digital
+      solution where users can explore different services, compare prices, check ratings, and book appointments
+      according to their needs. Whether someone needs a qualified doctor, an experienced plumber, a professional
+      electrician, or a skilled tutor, Sahulat brings these services together in one convenient place.</p>
+    <h3 class="c">Our Mission</h3>
+    <p>Our mission is to make essential services accessible to everyone through a reliable, transparent, and easy-to-use
+      online platform. We believe that booking a service should not be complicated. Every customer deserves quality
+      assistance, clear pricing, and a smooth booking experience. Sahulat aims to build trust between customers and
+      service providers by offering detailed profiles, service information, customer ratings, and convenient appointment
+      scheduling. We continuously aim to improve the experience by making technology useful for everyday problems.
+    </p>
+    <h3 class="c">Home Maintenance Services</h3>
+    <p>Maintaining a home requires time, effort, and professional assistance. Sahulat helps customers find skilled
+      professionals for different household requirements. Users can explore services such as plumbing, electrical
+      repairs, maintenance, and other home-related solutions. Instead of searching for professionals manually, customers
+      can browse available providers, check their service details, compare prices, and select the most suitable option.
+      Our platform makes it easier to find assistance for everyday household problems and maintain a comfortable living
+      environment.</p>
+  </center>
+  <footer>
     <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
       <span>Sahulat – one app for everyday services</span>
       <span>FemHack 2026 demo · Synthetic data only</span>
@@ -44,8 +360,30 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js"></script>
+  <script>
+    // Hide the cards that do not match the search, category or area
+    var fSearch = document.getElementById('fSearch');
+    var fCat = document.getElementById('fCat');
+    var fArea = document.getElementById('fArea');
+
+    function applyFilter() {
+      var text = fSearch.value.toLowerCase();
+      var cards = document.querySelectorAll('.pc');
+      var shown = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var matchText = card.textContent.toLowerCase().indexOf(text) !== -1;
+        var matchCat = fCat.value === '' || card.dataset.cat === fCat.value;
+        var matchArea = fArea.value === '' || card.dataset.area === fArea.value;
+        if (matchText && matchCat && matchArea) { card.style.display = ''; shown++; }
+        else { card.style.display = 'none'; }
+      }
+      document.getElementById('count').textContent = shown + ' providers';
+    }
+    fSearch.addEventListener('input', applyFilter);
+    fCat.addEventListener('change', applyFilter);
+    fArea.addEventListener('change', applyFilter);
+  </script>
 </body>
-</html>
-</body>
+
 </html>
